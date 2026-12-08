@@ -73,3 +73,30 @@ committed to git; check.py loads it when present.
   by Fable 5.2: HTML/Liquid extraction rewritten, matching across line breaks,
   error exit codes, ALLOWED trace, sha, CHECK verdict, 37 rules, 210 examples,
   harmless-text corpus, partner name moved out of the repo.
+
+## Hard enforcement (Claude Code hook)
+
+`hooks/one_way_door_guard.py` is a Claude Code PreToolUse hook. On every MCP tool call:
+- Publishable text (Postiz posts, Shopify mutations and articles, Klaviyo templates and
+  messages) goes through `check.py` first. BLOCKED means the call is refused and Claude
+  gets the findings back.
+- One-way doors (see `one-way-doors.md`: publish, schedule, send, delete, live-theme
+  edits, store changes, subscribers, money, sharing, routines) always show Milad a
+  confirmation prompt, even in auto mode. The prompt names the action and the sha.
+- Edits on the copy theme, reads and drafts pass through untouched.
+- If the guard fails it asks (fails closed). Every decision is logged in
+  `~/.claude/good-jamu-guard.log`.
+
+Tests: `python3 -I hooks/test_guard.py`.
+
+Install on the Mac (once):
+1. `git clone -b claude/project-thread-3tp893 https://github.com/goodjamu/templates ~/good-jamu-verification`
+2. Copy `private-terms.json` from the project folder into
+   `~/good-jamu-verification/verification/` (it is not in git).
+3. Merge `hooks/settings-snippet.json` into `~/.claude/settings.json` (user level, so it
+   covers every project), keeping any hooks already there.
+4. Run both test files, then restart Claude Code and check `/hooks` lists the guard.
+5. Update later with `git -C ~/good-jamu-verification pull`.
+
+Limits: it guards Claude Code on that Mac only. Claude in the browser, the desktop
+chat and project threads still rely on the skill and the project instructions.

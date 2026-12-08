@@ -1,0 +1,770 @@
+{
+  "_about": "Good Jamu brand and claims rules, checked by check.py. Every rule carries bad examples (must be caught) and good examples (must pass); test_rules.py also runs a corpus of everyday harmless text against all rules. When Milad corrects something, add or extend a rule here. Removing a rule, lowering a severity or widening an exception needs Milad's yes. Scopes: social, ads, email, website, blog. severity: block = cannot be handed over, warn = a person must clear it in the handoff. relax: on the listed scopes, a hit on a line that also carries a research link ([link]) drops to warn. Precedence of sources: Milad's decisions > Notion Jamu Knowledge Base > facts.md snapshot (24 Aug 2026).",
+  "version": "2026-12-08b",
+  "review_by": "2027-03-01",
+  "rules": [
+    {
+      "id": "dash",
+      "pattern": "[\\u2014\\u2013\\u2015\\u2012]| -- ",
+      "severity": {
+        "default": "block"
+      },
+      "message": "Em or en dash (or a stand-in). Banned in every language.",
+      "fix": "Use a comma, colon or parentheses.",
+      "source": "voice.md style bans",
+      "bad": [
+        "Jamu — an Indonesian drink tradition",
+        "10–20 servings",
+        "Jamu ― a tradition",
+        "Jamu -- a tradition",
+        "Jamu &mdash; a tradition"
+      ],
+      "good": [
+        "Jamu, an Indonesian drink tradition",
+        "15 to 20 servings",
+        "alcohol-free"
+      ]
+    },
+    {
+      "id": "djamoe-spelling",
+      "pattern": "\\bdjam(oe|u)s?\\b",
+      "severity": {
+        "default": "block"
+      },
+      "message": "Colonial spelling of jamu.",
+      "fix": "Always 'jamu', never with a d.",
+      "source": "voice.md",
+      "bad": [
+        "Djamoe zoals oma het maakte",
+        "djamu",
+        "Djamoes van vroeger"
+      ],
+      "good": [
+        "jamu zoals oma het maakte"
+      ]
+    },
+    {
+      "id": "dragons-den",
+      "pattern": "dragon['’‘`]?s?['’‘`]?\\s*den\\b|leeuwenkuil|\\bthe dragons\\b",
+      "severity": {
+        "default": "block"
+      },
+      "message": "Never mention Dragons' Den.",
+      "fix": "Say 'appeared on TV' or name BinnensteBuiten.",
+      "source": "Milad 29 Nov",
+      "bad": [
+        "As seen on Dragons' Den",
+        "bekend van Dragons Den",
+        "As seen on Dragons’ Den",
+        "seen on Dragons'\nDen",
+        "Seen on the Dragons"
+      ],
+      "good": [
+        "Bekend van tv (BinnensteBuiten)"
+      ]
+    },
+    {
+      "id": "health-claim-hard",
+      "pattern": "\\bimmun\\w*|\\bimmuu?n\\w*|anti-?\\s?inflamm\\w*|\\binflammat\\w*|ontsteking\\w*|ontstekingsremm\\w*|\\bdetox\\w*|\\bontgift\\w*|\\bcleans(e|es|ing)\\b|zuiver(t|en)\\s+(je|jouw|uw|het)\\s+(lichaam|bloed)|\\bboost\\w*|supercharg\\w*|\\bheal(s|ing)?\\b|\\bgenez\\w*|\\bgeneest\\b|geneeskracht\\w*|\\bhelend\\w*|\\bmedicinal\\b|\\bmedicina(al|le)\\b|\\bmedicijn\\w*|\\bcures?\\b|\\bcured\\b|\\brelieves?\\b|\\bverlicht\\w*\\s+(klachten|pijn|je)|\\bvitalit\\w*|\\bvitaal\\b|anti-?\\s?oxidant\\w*|\\bkickstart\\w*\\s+(your|je)\\s+(metabol\\w*|body|lichaam|immune)",
+      "severity": {
+        "default": "block"
+      },
+      "message": "Health claim. Botanical health claims are not allowed under EU 1924/2006.",
+      "fix": "Rewrite around a moment or a habit, not a body. If the line needs the claim to work, drop the line.",
+      "source": "voice.md 'Never use', content-os claims safety, Fable review 8 Dec",
+      "bad": [
+        "Boost your immune system",
+        "ontstekingsremmend en lekker",
+        "Detox in a bottle",
+        "made to heal and protect",
+        "rich in antioxidants",
+        "Reduces inflammation",
+        "Remt ontstekingen",
+        "Een natuurlijke ontstekingsremmer",
+        "Vol anti-oxidanten",
+        "Geneeskrachtige kruiden",
+        "A medicinal herbal drink",
+        "Cures a cold",
+        "Cleanses your body",
+        "Zuivert en ontgift je lichaam",
+        "Vitaal de winter door"
+      ],
+      "good": [
+        "Ten minutes that are mine",
+        "a daily ritual, bitter and warm",
+        "Zuiver van smaak",
+        "Jamu is the Indonesian counterpart to ayurveda or Chinese herbal medicine."
+      ]
+    },
+    {
+      "id": "preventive",
+      "pattern": "\\bpreventi\\w*|\\bpreventa\\w*",
+      "severity": {
+        "default": "block",
+        "blog": "warn"
+      },
+      "message": "Prevention claim. Only allowed in a blog as the cultural meaning ('in Indonesia jamu is part of a preventive way of life'), never as a product benefit.",
+      "fix": "Social/ads/email/website: remove. Blog: check it describes the culture, not our product.",
+      "source": "voice.md; content-os allows cultural use",
+      "bad": [
+        "Preventief voor de winter"
+      ],
+      "good": [
+        "Elke ochtend hetzelfde moment"
+      ]
+    },
+    {
+      "id": "health-claim-body",
+      "pattern": "\\bcortisol\\b|\\binsulin\\w*|\\binsuline\\b|bloedsuiker|blood\\s?sugar|bloeddruk|blood\\s?pressure|\\bcholesterol\\w*|\\b(je|jouw|uw|your|the)\\s+(lever|liver)\\b|spijsvertering|\\bdigesti\\w*|\\bdarm(en|flora|gezondheid)\\b|gut\\s?health|your\\s+gut\\b|\\bmetabol\\w*|stofwisseling|\\babsorpt\\w*|\\bopname\\s+van\\b|\\bbloat\\w*|opgeblazen gevoel|\\bweerstand\\b|\\bafweer\\w*|\\bdefen[cs]es?\\b|\\bverdediging\\b|\\bherstel(len|t)?\\b|\\brecover(y|s)?\\b|verkoudheid|\\bcolds\\b|(nooit meer|never|less|minder)\\s+(ziek|sick|ill)\\b|goed voor (je|jouw|uw) (lichaam|darmen|weerstand|gezondheid|maag|huid|lever)|good for your (body|gut|health|immune|stomach|skin|liver)|helpt bij (je |de |een |het )?(spijsvertering|vertering|herstel|weerstand|afweer|verkoudheid|stress|slaap|ontsteking\\w*|klachten|pijn)|helps? (with|against|to reduce|reduce|fight) (your |the )?(digest\\w*|recovery|immun\\w*|inflamm\\w*|stress|sleep|bloat\\w*|colds?|pain)|(calms?|kalmeert)\\s+(stress|je|your|the)|(helps? you|beter)\\s+(sleep|slapen)|\\benergi[sz]\\w*|(geeft|gives?)\\s+(je |you )?energ\\w*|\\b(natural|natuurlijke)\\s+energ\\w*|more energy|meer energie|energy (boost|all day|for the day)|(protects?|beschermt|bescherming van)\\s+(je |jouw |uw |your |the |het |de )?(body|lichaam|immun\\w*|cells|cellen|afweer|gezondheid|health|darmen|gut|skin|huid)|moe en futloos|tired and sluggish|(will|zullen|zal) (thank you|je dankbaar)",
+      "severity": {
+        "default": "block"
+      },
+      "relax": {
+        "scopes": [
+          "website",
+          "blog"
+        ],
+        "if_line_matches": "\\[link\\]",
+        "to": "warn"
+      },
+      "message": "Body-effect claim (EU 1924/2006). Blocked everywhere. On website and blog it drops to a warning only when the same line links to the research, and even then it must not read as a promise.",
+      "fix": "Social/ads/email: remove. Website/blog: tone down to tradition ('traditionally drunk...') and link the study on the same line.",
+      "source": "voice.md physiological claims; Milad 29 Nov (site claims need research links); Fable review 8 Dec",
+      "bad": [
+        "Good for your gut",
+        "helpt bij een goede spijsvertering",
+        "natural energy for your morning",
+        "ondersteunt je weerstand",
+        "Supports recovery after your workout",
+        "Goed voor je herstel na het sporten",
+        "Ondersteunt je afweer",
+        "Strengthens your natural defences",
+        "Built for defence",
+        "Geeft je energie voor de hele dag",
+        "Gives you energy all day",
+        "Energizing ginger shot",
+        "Goed voor je lever",
+        "Stimuleert je stofwisseling",
+        "Lowers cholesterol",
+        "Zwarte peper verhoogt de opname van kurkuma",
+        "Your gut will thank you",
+        "Calms stress and helps you sleep",
+        "Relieves bloating",
+        "Voorkomt verkoudheid",
+        "Keeps colds away",
+        "Voel je je moe en futloos?"
+      ],
+      "good": [
+        "Two minutes in which I do nothing else",
+        "Low in calories",
+        "Vragen? Ons team helpt bij elke bestelling.",
+        "Anna helps with packing every Friday.",
+        "We gaan zorgvuldig om met de bescherming van je gegevens.",
+        "The cap protects the bottle in transit.",
+        "Drink it cold or warm"
+      ]
+    },
+    {
+      "id": "effect-verbs",
+      "pattern": "\\bsupports?\\s+(your|je|the)\\b|\\bondersteun\\w*\\b|\\bversterk\\w*\\b|\\bstrengthen\\w*|\\breduces?\\s+(your|the|je)\\b|\\bverlaagt\\b|\\bvoorkom(t|en)\\b|\\bprevents?\\b|\\bstimuleer\\w*|\\bstimulates?\\b|\\bfunction(al|eel|ele)\\b",
+      "severity": {
+        "default": "warn"
+      },
+      "message": "Effect verb or 'functional'. Often the start of a body claim.",
+      "fix": "Check what it acts on. If it is a body, health or mood, rewrite.",
+      "source": "voice.md ('functioneel as a benefit'); Fable review 8 Dec",
+      "bad": [
+        "Ondersteunt je ochtend",
+        "A functional drink",
+        "Functionele drank met kurkuma"
+      ],
+      "good": [
+        "Made for your morning"
+      ]
+    },
+    {
+      "id": "resilience-wording",
+      "pattern": "\\bresilien\\w*|\\bveerkracht\\w*|\\bweerba(ar|re|arheid)\\w*",
+      "severity": {
+        "default": "block",
+        "website": "warn",
+        "blog": "warn"
+      },
+      "message": "'Resilience' / 'weerbaarheid' / 'veerkracht' are on the voice.md banned list, but Milad chose 'resilience' for the English website (29 Nov) instead of 'defence'. Dutch equivalent not decided yet. Allowed on site copy only, never as a promise.",
+      "fix": "Outside the website: remove. On the website: check it describes tradition, not an effect.",
+      "source": "voice.md vs Milad 29 Nov (open: ask Milad)",
+      "bad": [
+        "Built for resilience",
+        "Veerkracht in een fles",
+        "Je blijft weerbaar deze winter"
+      ],
+      "good": [
+        "Built for your morning"
+      ]
+    },
+    {
+      "id": "wellness-benefit",
+      "pattern": "\\bwellness\\b(?!\\s+culture)|\\bwelzijn\\b|well-?being|\\bwelbevinden\\b",
+      "severity": {
+        "default": "warn"
+      },
+      "message": "Wellness/wellbeing is banned as a product benefit. The UNESCO name 'Jamu wellness culture' is fine.",
+      "fix": "Remove unless it names the UNESCO listing.",
+      "source": "voice.md, pinned-post audit 19 Nov",
+      "bad": [
+        "For your wellbeing",
+        "a wellness drink"
+      ],
+      "good": [
+        "UNESCO listed Jamu wellness culture in 2023"
+      ]
+    },
+    {
+      "id": "healthy-product",
+      "pattern": "\\bgezond\\w*|\\bhealth\\w*",
+      "severity": {
+        "default": "warn"
+      },
+      "message": "'Gezond/healthy/health' may never describe our own product or its effect.",
+      "fix": "Check what it describes. If it is our jamu or its benefit, rewrite.",
+      "source": "voice.md",
+      "bad": [
+        "Onze gezonde jamu",
+        "a healthy drink",
+        "The healthiest soda",
+        "Health benefits of turmeric"
+      ],
+      "good": [
+        "Onze jamu, bitter en warm"
+      ]
+    },
+    {
+      "id": "nutrition-claim",
+      "pattern": "low[- ]in[- ]sugars?|low[- ]sugar|lower in sugar|reduced[- ]sugar|sugar[- ]free|zero sugar|half the sugar|fraction of the sugar|weinig suiker|suikerarm|suikervrij|laag in suiker\\w*|minder suiker|less sugar|(no|without) added sugars?|no sugar added|(geen|zonder) (toegevoegde )?suiker toegevoegd|(geen|zonder) toegevoegde suiker\\w*|\\d+\\s?%\\s?(less|minder|fewer)\\s+(sugar|suiker|calorie\\w*|kcal)|fewer calories|minder calorie\\w*|calorievrij|calorie-?free|vitamin\\w*|vitamine\\w*",
+      "severity": {
+        "default": "block"
+      },
+      "message": "Nutrition claim not available on our products (EU 1924/2006 annex). 'Low in calories' is the only one allowed.",
+      "fix": "Remove. 'Not too sweet' about taste is fine; 'less sugar than' is not.",
+      "source": "voice.md nutrition claims",
+      "bad": [
+        "60% less sugar than soda",
+        "no added sugar",
+        "met extra vitamine C",
+        "Low sugar soda",
+        "Sugar-free",
+        "Suikervrij",
+        "Laag in suikers",
+        "No sugar added",
+        "Geen suiker toegevoegd",
+        "Zero sugar",
+        "Lower in sugar",
+        "Reduced sugar",
+        "Half the sugar of cola",
+        "Fewer calories than cola",
+        "Minder calorieën dan cola",
+        "Calorievrij",
+        "A fraction of the sugar in a regular cola"
+      ],
+      "good": [
+        "Low in calories",
+        "niet te zoet",
+        "20% minder verpakking dan vorig jaar"
+      ]
+    },
+    {
+      "id": "nutrition-claim-rich",
+      "pattern": "\\b(rich in|rijk aan)\\b(?!\\s+(flavou?r|taste|smaak|spices?|specerijen|history|geschiedenis|tradition|traditie))",
+      "severity": {
+        "default": "block"
+      },
+      "message": "'Rich in' / 'rijk aan' a nutrient needs 30% NRV per 100 ml. Our products have none.",
+      "fix": "Remove. 'Rich in flavour' is fine.",
+      "source": "voice.md never use",
+      "bad": [
+        "rijk aan ijzer",
+        "rich in fibre"
+      ],
+      "good": [
+        "rich in flavour",
+        "rijk aan smaak"
+      ]
+    },
+    {
+      "id": "nutrition-claim-source",
+      "pattern": "\\b(bron van|source of)\\b",
+      "severity": {
+        "default": "warn"
+      },
+      "message": "'Source of' a nutrient needs 15% NRV per 100 ml, which our products do not have.",
+      "fix": "If it is about a nutrient, remove. 'The source of our recipe' is fine.",
+      "source": "voice.md",
+      "bad": [
+        "a source of fibre",
+        "bron van ijzer"
+      ],
+      "good": [
+        "Low in calories"
+      ]
+    },
+    {
+      "id": "comparative-nutrition",
+      "pattern": "(gewone|normale|reguliere|regular|normal|ordinary)\\s+(frisdrank\\w*|soft\\s?drinks?|sodas?|cola)|(less|minder)\\s+(sweet|zoet)\\s+(than|dan)|(sweeter|zoeter)\\s+(than|dan)|(than|dan)\\s+(cola|frisdrank|soda)\\b",
+      "severity": {
+        "default": "block"
+      },
+      "message": "Comparison with other drinks on sugar, sweetness or calories is a comparative nutrition claim. None is available on our products.",
+      "fix": "Talk taste without comparing ('niet te zoet'). A figure only if it matches the back label.",
+      "source": "voice.md 'No comparative claim is available'; found live on soda product pages 8 Dec",
+      "bad": [
+        "3,9 g suiker per 100 ml, gewone frisdrank zit rond de 10 g",
+        "less sweet than regular soft drinks"
+      ],
+      "good": [
+        "niet te zoet"
+      ]
+    },
+    {
+      "id": "nutrition-figure",
+      "pattern": "\\d+(?:[.,]\\d+)?\\s?(kcal|calorie\\w*|g(ram)?\\s+(suiker|sugars?))|(suikers?|sugars?)\\s*:?\\s*\\d",
+      "severity": {
+        "default": "warn"
+      },
+      "message": "Nutrition figure. facts.md says no figure until the back label is supplied. Known: concentrates 13 kcal, sodas 17 kcal per 100 ml, soda sugar 9,75 g per can; Turmeric Soda shows 18 kcal on one live page (unresolved).",
+      "fix": "Only use a figure confirmed against the back label, and say so in the handoff.",
+      "source": "voice.md; facts.md; website memory 4 Dec",
+      "bad": [
+        "Only 12 kcal per glass",
+        "3,9 gram suiker per 100 ml",
+        "17 calorieën per 100 ml",
+        "Suikers: 3,9 g",
+        "Sugar 3.9 g per 100 ml"
+      ],
+      "good": [
+        "Low in calories"
+      ]
+    },
+    {
+      "id": "hype-words",
+      "pattern": "\\bholisti\\w*|\\btransform\\w*|\\bunlock\\w*|\\bultimate\\b|\\bultiem\\w*|revolution\\w*|revolutionair\\w*|superfood\\w*|\\bmiracle\\w*|wondermiddel\\w*|ancient secret|\\bexoti\\w*|\\bpowerful\\b|\\bkrachtig\\w*|\\bmagi(c|sch)\\w*|life-?changing|\\bvibes?\\b|\\bslay\\b|\\biconic\\b|\\bobsessed\\b|\\baesthetic\\b|\\bliterally\\b|it['’]?s giving|\\bmood\\b|crushing it|lifestyle brand",
+      "severity": {
+        "default": "warn"
+      },
+      "message": "Style ban (hype word).",
+      "fix": "Say the plain thing.",
+      "source": "voice.md style bans",
+      "bad": [
+        "The ultimate superfood",
+        "an exotic secret",
+        "Serveer gekoeld voor de ultieme verfrissing!",
+        "Krachtige kruiden",
+        "Een wondermiddel",
+        "it's giving morning"
+      ],
+      "good": [
+        "Bitter, warm, made in the Netherlands"
+      ]
+    },
+    {
+      "id": "not-x-but-y",
+      "pattern": "\\bit['’]?s not\\b[^.!?]{1,50}[,.;]\\s*it['’]?s\\b|\\bit is not\\b[^.!?]{1,50}[,.;]\\s*it is\\b|\\bthis is not\\b[^.!?]{1,50}[.,;]\\s*(it|this) is\\b|\\bgeen\\s+\\w+(\\s\\w+)?,?\\s+maar\\s+(een|wel)?\\s*\\w+|\\bniet\\s+(een|zomaar)(\\s+een)?\\s+\\w+,?\\s+maar\\b",
+      "severity": {
+        "default": "warn"
+      },
+      "message": "'It's not X, it's Y' construction.",
+      "fix": "Say Y directly.",
+      "source": "voice.md style bans",
+      "bad": [
+        "It's not a drink, it's a ritual",
+        "It’s not a drink, it’s a ritual",
+        "This is not a drink. It is a ritual.",
+        "Geen drankje maar een ritueel",
+        "Niet zomaar een drankje, maar een traditie"
+      ],
+      "good": [
+        "A daily ritual",
+        "Ik drink niet veel, maar wel elke dag."
+      ]
+    },
+    {
+      "id": "indonesian-ingredients",
+      "pattern": "\\bkunyit\\b(?!\\s+asam)|\\bjahe\\b|\\bsereh\\b|\\bserai\\b|\\bkunir\\b|\\blaos\\b|\\brosella\\b|temulawak|kencur",
+      "severity": {
+        "default": "block"
+      },
+      "message": "Indonesian ingredient names. Only 'jamu' is used. Single exception: 'kunyit asam' (Milad kept it on the Tropical Turmeric product page, 30 Nov).",
+      "fix": "Use turmeric/kurkuma, ginger/gember, lemongrass/citroengras.",
+      "source": "voice.md; Milad 30 Nov exception",
+      "bad": [
+        "Kunyit, jahe en sereh",
+        "Serai en kunir"
+      ],
+      "good": [
+        "Kurkuma, gember en citroengras",
+        "Kunyit asam, the classic"
+      ]
+    },
+    {
+      "id": "java-bali-story",
+      "pattern": "\\bjava\\b|\\bjavaans\\w*|\\bjavanese\\b|\\bbali\\b|\\bbalinees\\w*|\\bbalinese\\b|\\bubud\\b|\\bjogja\\b|yogyakarta",
+      "severity": {
+        "default": "warn"
+      },
+      "message": "Brand story: say 'jamu gendong' without tying it to Java or Bali. Allowed: 'jamu originated on Java' as history, Anna's own Bali years in her blog story, the footer.",
+      "fix": "Check context. In founder/brand story, remove the place.",
+      "source": "Milad 29-30 Nov",
+      "bad": [
+        "Anna learned from a jamu gendong on Bali",
+        "Anna learned from Balinese jamu makers",
+        "Geleerd van een Javaanse jamu gendong",
+        "A jamu gendong in Ubud taught Anna"
+      ],
+      "good": [
+        "Anna learned from a jamu gendong"
+      ]
+    },
+    {
+      "id": "unesco-wording",
+      "pattern": "world\\s?heritage|wereld\\s?erfgoed|dying (craft|tradition|art)|uitstervend\\w*|verdwijnend ambacht|dreigt te verdwijnen|\\bendangered\\b|ancient craft|\\b\\d[.,]?\\d{3}[- ](year|jaar)s?[- ]?(old|oud)?|\\b\\d[.,]?\\d{3}[- ]jarige|thousands of years|duizenden jaren",
+      "severity": {
+        "default": "block"
+      },
+      "message": "False heritage claim. Jamu is on UNESCO's Representative List of Intangible Cultural Heritage (Dec 2023), not World Heritage, and not endangered. Practised since the 8th century.",
+      "fix": "Say 'on UNESCO's list of intangible cultural heritage' and quote the jamu gendong's blessing instead of 'dying craft'.",
+      "source": "facts.md",
+      "bad": [
+        "UNESCO World Heritage drink",
+        "a dying craft",
+        "1,500-year-old herbal craft",
+        "Unesco wereld erfgoed",
+        "An endangered tradition",
+        "Een traditie die dreigt te verdwijnen",
+        "A 2,000-year-old tradition",
+        "Thousands of years old"
+      ],
+      "good": [
+        "on UNESCO's list of intangible cultural heritage",
+        "since the eighth century"
+      ]
+    },
+    {
+      "id": "old-ristoja-number",
+      "pattern": "(?<!\\d)15[.,]?770(?!\\d)",
+      "severity": {
+        "default": "block"
+      },
+      "message": "Outdated RISTOJA figure.",
+      "fix": "Use 'over 32,000 formulas across 405 ethnic groups'.",
+      "source": "facts.md",
+      "bad": [
+        "15,770 recipes"
+      ],
+      "good": [
+        "over 32,000 formulas",
+        "Je bestelling 8915770123 is onderweg"
+      ]
+    },
+    {
+      "id": "sourcing-claim",
+      "pattern": "pacific\\s?spi[sz]es|(boer\\w*|farm\\w*)[^.]{0,40}indones\\w*|indones\\w*[^.]{0,40}(boer\\w*|farm\\w*)",
+      "severity": {
+        "default": "block"
+      },
+      "message": "The Pacific SpiZes partnership has ended. Never say spices come from Indonesian farmers.",
+      "fix": "Say 'organic-certified suppliers, made in the Netherlands'.",
+      "source": "facts.md; content-os; blog post taken offline 4 Dec",
+      "bad": [
+        "Spices directly from Indonesian farmers",
+        "in partnership with Pacific SpiZes",
+        "Onze kruiden komen van Indonesische boeren",
+        "Sourced from small farmers in Indonesia",
+        "Straight from Indonesian farms"
+      ],
+      "good": [
+        "Made in the Netherlands with organic-certified suppliers"
+      ]
+    },
+    {
+      "id": "albert-heijn-current",
+      "pattern": "(nu|now|ook|also|bij|at|verkrijgbaar|available|in de schappen|on the shelf)[^.]{0,25}(albert[\\s-]?heijn|appie)",
+      "severity": {
+        "default": "block"
+      },
+      "message": "Presents Albert Heijn as a current stockist. Good Jamu is no longer there.",
+      "fix": "Current: EkoPlaza, STACH, own webshop first.",
+      "source": "website memory Dec 2026; voice.md ('Nu bij Albert Heijn XL' is prohibited)",
+      "bad": [
+        "Nu bij Albert Heijn XL",
+        "Now at Albert-Heijn",
+        "Nu ook bij Appie"
+      ],
+      "good": [
+        "At EkoPlaza and STACH"
+      ]
+    },
+    {
+      "id": "albert-heijn-mention",
+      "pattern": "albert[\\s-]?heijn|\\bappie\\b",
+      "severity": {
+        "default": "warn"
+      },
+      "message": "Albert Heijn mentioned. Only fine as past history.",
+      "fix": "Check it is clearly past tense.",
+      "source": "website memory Dec 2026",
+      "bad": [
+        "Albert Heijn"
+      ],
+      "good": [
+        "EkoPlaza"
+      ]
+    },
+    {
+      "id": "albert-heijn-ah",
+      "pattern": "\\bAH\\b",
+      "case_sensitive": true,
+      "severity": {
+        "default": "warn"
+      },
+      "message": "'AH' (Albert Heijn). Good Jamu is no longer stocked there.",
+      "fix": "Check it is clearly past tense, or remove.",
+      "source": "website memory Dec 2026",
+      "bad": [
+        "Verkrijgbaar bij AH en Ekoplaza"
+      ],
+      "good": [
+        "Ah, that first sip"
+      ]
+    },
+    {
+      "id": "never-share",
+      "pattern": "trademark|merkzaak|merkenrecht|rechtszaak|lawsuit|kaspositie|cash position|funding|financieringsronde|investeerder\\w*|investor\\w*|investering\\w*|\\binvestment\\w*|\\bomzet\\b|\\brevenue\\b|brouwerij|brewery|co-?packer|production partner|productiepartner|loonproducent",
+      "severity": {
+        "default": "warn"
+      },
+      "message": "Topic on the never-share list (cash, revenue, production partner, trademark case, funding). Partner names live in private-terms.json, not here.",
+      "fix": "Remove unless Milad explicitly approved it.",
+      "source": "voice.md never share; content-os",
+      "bad": [
+        "Our trademark case with",
+        "Our brewery makes it",
+        "We raised a funding round"
+      ],
+      "good": [
+        "Made in the Netherlands"
+      ]
+    },
+    {
+      "id": "anna-coffee",
+      "pattern": "instead of (my |your )?(morning )?coffee|in plaats van (mijn |je |jouw )?(ochtend)?koffie",
+      "severity": {
+        "default": "warn"
+      },
+      "message": "Anna has never drunk coffee, so she cannot say this. Fine for someone else.",
+      "fix": "Check who says it.",
+      "source": "facts.md",
+      "bad": [
+        "Instead of my morning coffee"
+      ],
+      "good": [
+        "In Indonesia jamu is what coffee is here"
+      ]
+    },
+    {
+      "id": "expert-endorsement",
+      "pattern": "doctor[- ]recommended|recommended by (doctors|experts|dietitians|dieticians|nutritionists|scientists|physicians)|aanbevolen door (artsen|dokters|experts|di[eë]tisten|wetenschappers|de huisarts)|doctors? (love|recommend|swear)|\\bhuisarts\\w*|\\bdiet(itian|ician)s?\\b|\\bdi[eë]tist\\w*|nutritionist|voedingsdeskundige|clinically|klinisch (bewezen|getest)|scientifically proven|wetenschappelijk bewezen",
+      "severity": {
+        "default": "block"
+      },
+      "message": "Health-professional endorsement or 'proven' claim. Prohibited outright (Art. 12(c) EU 1924/2006).",
+      "fix": "Remove the endorsement.",
+      "source": "voice.md",
+      "bad": [
+        "Recommended by dietitians",
+        "clinically proven",
+        "Doctors love it",
+        "Onze huisarts drinkt het ook",
+        "Scientifically proven",
+        "Wetenschappelijk bewezen",
+        "Our dietician says"
+      ],
+      "good": [
+        "Made by Anna, from her grandmother's recipe",
+        "Aanbevolen door vrienden, gemaakt door Anna.",
+        "Recommended by our customers"
+      ]
+    },
+    {
+      "id": "science-claim",
+      "pattern": "studies (show|prove|suggest)|research (shows|proves)|onderzoek (toont|bewijst|laat zien)|uit onderzoek blijkt",
+      "severity": {
+        "default": "block",
+        "blog": "warn",
+        "website": "warn"
+      },
+      "message": "Citing research to imply an effect. Not allowed in social, ads or email. On website/blog only with the study linked and no promise.",
+      "fix": "Remove, or on website/blog link the study and describe tradition, not effect.",
+      "source": "voice.md; Milad 29 Nov (research links)",
+      "bad": [
+        "Studies show turmeric works"
+      ],
+      "good": [
+        "A daily habit"
+      ]
+    },
+    {
+      "id": "testimonial-claim",
+      "pattern": "i feel (so much |a lot )?(better|amazing|great|healthier)|ik voel me (een stuk |veel |zo )?(beter|fitter|gezonder|top)|feel healthier|since i (started )?drink\\w*|sinds ik[^.]{0,20}drink|voel\\w* (je|me|jij) (fitter|gezonder|beter)|feel (fitter|healthier)",
+      "severity": {
+        "default": "block",
+        "website": "warn"
+      },
+      "message": "A claim in a customer quote becomes our claim once we publish it.",
+      "fix": "Don't repost it. Website: only the existing product-page testimonials Milad kept (30 Nov); new ones are blocked in practice.",
+      "source": "voice.md; Milad 30 Nov",
+      "bad": [
+        "'Ik voel me een stuk beter' - Sanne",
+        "Sinds ik jamu drink ben ik nooit meer ziek",
+        "I feel amazing since drinking this",
+        "Je voelt je fitter"
+      ],
+      "good": [
+        "'Mijn vaste moment om 7 uur' - Sanne"
+      ]
+    },
+    {
+      "id": "dit-product",
+      "pattern": "\\bdit product\\b|\\bthis product\\b",
+      "severity": {
+        "default": "warn"
+      },
+      "message": "Voice: call it 'onze jamu' or by name, never 'dit product'.",
+      "fix": "Use 'onze jamu', 'Island Ginger', etc.",
+      "source": "voice.md",
+      "bad": [
+        "Dit product is biologisch"
+      ],
+      "good": [
+        "Onze jamu is biologisch"
+      ]
+    },
+    {
+      "id": "formal-u",
+      "pattern": "\\bdank u\\b|\\buw\\b",
+      "severity": {
+        "default": "warn"
+      },
+      "message": "Voice: talk to one person with 'je', not 'u'.",
+      "fix": "'Dank je wel', 'je bestelling'.",
+      "source": "voice.md",
+      "bad": [
+        "Dank u voor uw bestelling"
+      ],
+      "good": [
+        "Dank je wel voor je bestelling"
+      ]
+    },
+    {
+      "id": "serving-size",
+      "pattern": "\\b(?!200\\b)\\d{2,3}\\s?ml\\s+(warm\\w* |koud\\w* |heet\\w* |hot |cold |bruis\\w* |sparkling )?water",
+      "scopes": [
+        "social",
+        "ads",
+        "email"
+      ],
+      "severity": {
+        "default": "warn"
+      },
+      "message": "Serving advice other than the house line (1 shot in 200 ml water).",
+      "fix": "Use '1 shot in 200 ml water', or confirm the change with Milad.",
+      "source": "content-os quality gate",
+      "bad": [
+        "Mix 50 ml met 300 ml water",
+        "one shot in 300 ml warm water"
+      ],
+      "good": [
+        "1 shot in 200 ml water"
+      ]
+    },
+    {
+      "id": "hashtags",
+      "pattern": "(?<![\\w&])#[A-Za-z]\\w+",
+      "scopes": [
+        "social"
+      ],
+      "severity": {
+        "default": "warn"
+      },
+      "message": "Hashtags. The content-os quality gate says no hashtags.",
+      "fix": "Remove, or confirm with Milad that this post is an exception.",
+      "source": "content-os quality gate",
+      "bad": [
+        "#jamu #turmeric #ritual"
+      ],
+      "good": [
+        "Save this for tomorrow morning"
+      ]
+    },
+    {
+      "id": "cta-phrases",
+      "pattern": "link in (bio|de bio)|shop now|order now|buy now|bestel (nu|vandaag)|koop nu|use code|gebruik code|\\bswipe up\\b|!{2,}",
+      "scopes": [
+        "social"
+      ],
+      "severity": {
+        "default": "warn"
+      },
+      "message": "Hard CTA or '!!'. The content-os quality gate says no CTA; a caption ends in one easy question.",
+      "fix": "End with one easy question instead.",
+      "source": "content-os quality gate",
+      "bad": [
+        "Shop now via the link in bio!!!"
+      ],
+      "good": [
+        "How do you drink yours?"
+      ]
+    },
+    {
+      "id": "emoji-first-lines",
+      "type": "first_lines_emoji",
+      "lines": 3,
+      "scopes": [
+        "social",
+        "ads"
+      ],
+      "severity": {
+        "default": "warn"
+      },
+      "message": "Emoji in the first three lines of a caption.",
+      "fix": "Move emoji below line 3 or drop them.",
+      "source": "voice.md",
+      "bad": [
+        "🌿 Morning ritual\nline two",
+        "⭐ Morning ritual"
+      ],
+      "good": [
+        "Morning ritual\nline two\nline three\n🌿"
+      ]
+    },
+    {
+      "id": "question-hook",
+      "type": "first_line_question",
+      "scopes": [
+        "social",
+        "ads"
+      ],
+      "severity": {
+        "default": "warn"
+      },
+      "message": "Rhetorical question as the hook.",
+      "fix": "Open on a situation instead.",
+      "source": "voice.md",
+      "bad": [
+        "Ever wondered what jamu is?\nIt is an Indonesian drink.",
+        "Ever wondered what jamu is? 🌿"
+      ],
+      "good": [
+        "In Indonesia jamu is what coffee is here.\nDaily, without thinking."
+      ]
+    }
+  ]
+}
